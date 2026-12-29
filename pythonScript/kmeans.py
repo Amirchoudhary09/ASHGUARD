@@ -36,6 +36,8 @@ y_kmeans = kmeans.fit_predict(X)
 from sklearn.decomposition import KernelPCA
 kpca = KernelPCA(n_components = 2, kernel = 'rbf')
 X = kpca.fit_transform(X)
+# Use the same fitted projection as the plotted observations.
+centers_2d = kpca.transform(kmeans.cluster_centers_)
 
 
 # Visualising the clusters
@@ -48,7 +50,7 @@ plt.scatter(X[y_kmeans == 5, 0], X[y_kmeans == 5, 1], s = 100, c = 'black' )
 
 
 
-plt.scatter(kmeans.cluster_centers_[:, 0], kmeans.cluster_centers_[:, 1], s = 300, c = 'yellow', label = 'Centroids')
+plt.scatter(centers_2d[:, 0], centers_2d[:, 1], s = 300, c = 'yellow', label = 'Centroids')
 plt.title('Clusters of areas')
 plt.xlabel('factor1')
 plt.ylabel('factor2')
